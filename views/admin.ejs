@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+<body>
+      <table id="admin-table" class="display" style="width: 100%">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>LinkedIn URL</th>
+                <th>Email</th>
+                <th>How did we meet</th>
+                <th>Other</th>
+                <th>Message</th>
+                <th>Mailing List</th>
+                <th>Email Format</th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            <% contacts.forEach(contact => { %>
+            <tr>
+            <td><%= contact.fname %></td>
+            <td><%= contact.lname %></td>
+            <td><%= contact.jobTitle %></td>
+            <td><%= contact.company %></td>
+            <td><%= contact.linkedIn %></td>
+            <td><%= contact.email %></td>
+            <td><%= contact.met %></td>
+            <td><%= contact.other %></td>
+            <td><%= contact.message %></td>
+            <td><%= contact.mailList %></td>
+            <td><%= contact.method %></td>
+           </tr> 
+           <% }); %>
+        </tbody>
+    </table>
+
+        <script>
+        new DataTable('#admin-table',  
+        {
+            responsive: true,
+        });
+    </script>
+</body>
+</html>

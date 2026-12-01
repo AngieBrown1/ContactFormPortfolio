@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+<body>
+    <h1>Contact Form</h1>
+    <form action="/submit-contact" method="post">
+    <label for="fname">First Name:</label>
+    <input type="text" id="fname" name="fname">
+    <span class="err" id="err-fname">First Name is required</span>
+
+    <label for="lname">Last Name:</label>
+    <input type="text" id="lname" name="lname">
+    <span class="err" id="err-lname">Last Name is required</span>
+
+    <label for="jobTitle">Job Title</label>
+    <input type="text" id="jobTitle" name="jobTitle">
+    <span class="err" id="err-jobTitle">Job Title is required</span>
+
+    <label for="company">Company:</label>
+    <input type="text" id="company" name="company">
+    <span class="err" id="err-company">Company is required</span>
+
+    <label for="linkedIn">LinkedIn URL</label>
+    <input type="text" id="linkedIn" name="linkedIn">
+    <span class="err" id="err-url">LinkedIn URL Required </span>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+    <span class="err" id="err-email">Email is required</span>
+
+    <label for="met">How did we meet</label>
+        <select id="met" name="met">
+        <option value="none">Please Select</option>
+                <option value="work">Work</option>
+                <option value="event">Networking Event</option>
+                <option value="friends">From a friend</option>
+            </select>
+     <span class="err" id="err-met">How we met is required </span>
+
+    <label for="other">Other (please specify):</label>
+    <input type="text" id="other" name="other">
+    
+    <label for="message">Message</label>
+    <textarea rows="5" id="message" name="message"></textarea>
+
+    <label for="mailList">
+        <input type="checkbox" id="mailList" 
+            name="mailList[]" value="mailList">
+                Please add me to your mailing list
+        </label>
+    <legend>Choose an email format</legend>
+    <label for="html">
+        <input type="radio" id="html" name="method" value="HTML">
+            HTML
+    </label>
+
+    <label for="text">
+        <input type="radio" id="text" name="method" value="text">
+            Text
+    </label>
+
+     <button type="submit" id="submit-button">Submit</button>
+</form>
+
+</body>
+</html>
