@@ -76,7 +76,7 @@ app.get('/logout', (req, res) => {
     })
 })
 
-app.get('/admin', async(req, res) => {
+app.get('/admin', requireLogin, async(req, res) => {
       try {
         // Fetch all orders from the database, newest first
         const contacts =  await pool.query('SELECT * FROM contacts ORDER BY timestamp DESC');
