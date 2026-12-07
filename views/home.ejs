@@ -2,67 +2,93 @@
 <html lang="en">
 <head>
     <%- include("partials/head.ejs") %>
+    <script src="/scripts/contacts.js" defer></script>
 </head>
 <body>
+<div class="card">
     <h1>Contact Form</h1>
-    <form action="/submit-contact" method="post">
-    <label for="fname">First Name:</label>
-    <input type="text" id="fname" name="fname">
-    <span class="err" id="err-fname">First Name is required</span>
 
-    <label for="lname">Last Name:</label>
-    <input type="text" id="lname" name="lname">
-    <span class="err" id="err-lname">Last Name is required</span>
+    <form id="contacts-form" action="/submit-contact" method="post" class="form-grid" novalidate>
 
-    <label for="jobTitle">Job Title</label>
-    <input type="text" id="jobTitle" name="jobTitle">
-    <span class="err" id="err-jobTitle">Job Title is required</span>
+        <div class="field">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname">
+            <span class="err" id="err-fname">First name is required</span>
+        </div>
 
-    <label for="company">Company:</label>
-    <input type="text" id="company" name="company">
-    <span class="err" id="err-company">Company is required</span>
+        <div class="field">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname">
+            <span class="err" id="err-lname">Last name is required</span>
+        </div>
 
-    <label for="linkedIn">LinkedIn URL</label>
-    <input type="text" id="linkedIn" name="linkedIn">
-    <span class="err" id="err-url">LinkedIn URL Required </span>
+        <div class="field">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" name="jobTitle">
+        </div>
 
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email">
-    <span class="err" id="err-email">Email is required</span>
+        <div class="field">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company">
+        </div>
 
-    <label for="met">How did we meet</label>
-        <select id="met" name="met">
-        <option value="none">Please Select</option>
+        <div class="field">
+            <label for="linkedIn">LinkedIn URL</label>
+            <input type="text" id="linkedIn" name="linkedIn">
+            <span class="err" id="err-linkedIn">Must start with https://linkedin.com/in/</span>
+        </div>
+
+        <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email">
+            <span class="err" id="err-email">Enter a valid email address</span>
+        </div>
+
+        <div class="field" id="dropdown">
+            <label for="met">How did we meet?</label>
+            <select id="met" name="met">
+                <option value="none">Please select</option>
                 <option value="work">Work</option>
                 <option value="event">Networking Event</option>
                 <option value="friends">From a friend</option>
             </select>
-     <span class="err" id="err-met">How we met is required </span>
+            <span class="err" id="err-met">Please tell me how we met</span>
+        </div>
 
-    <label for="other">Other (please specify):</label>
-    <input type="text" id="other" name="other">
-    
-    <label for="message">Message</label>
-    <textarea rows="5" id="message" name="message"></textarea>
+        <div class="field">
+            <label for="other">Other (please specify)</label>
+            <input type="text" id="other" name="other">
+        </div>
 
-    <label for="mailList">
-        <input type="checkbox" id="mailList" 
-            name="mailList[]" value="mailList">
+        <div class="message">
+            <label for="message">Message</label>
+            <textarea rows="5" id="message" name="message"></textarea>
+        </div>
+
+        <div class="checkbox-row">
+            <label for="mailList">
+                <input type="checkbox" id="mailList" name="mailList">
                 Please add me to your mailing list
-        </label>
-    <legend>Choose an email format</legend>
-    <label for="html">
-        <input type="radio" id="html" name="method" value="HTML">
-            HTML
-    </label>
+            </label>
+        </div>
 
-    <label for="text">
-        <input type="radio" id="text" name="method" value="text">
-            Text
-    </label>
+        <div class="email-format">
+            <legend>Choose an email format:</legend>
+            <label for="html">
+                <input type="radio" id="html" name="method" value="HTML" checked>
+                HTML
+            </label>
+            <label for="text">
+                <input type="radio" id="text" name="method" value="text">
+                Text
+            </label>
+     </div>
 
-     <button type="submit" id="submit-button">Submit</button>
-</form>
+        <div class="button">
+            <button type="submit" id="submit-button">Submit</button>
+        </div>
 
+    </form>
+</div>
 </body>
 </html>

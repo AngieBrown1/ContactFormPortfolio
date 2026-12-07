@@ -3,6 +3,7 @@ import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 import session from 'express-session';
 
+import { validateForm } from './validation.js';
 dotenv. config();
 
 const pool= mysql2.createPool({
@@ -14,6 +15,22 @@ const pool= mysql2.createPool({
  }).promise();
 
 const app = express();
+
+app.use(session({
+    secret:process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60}
+}));
+
+function requireLogin(req, res, next){
+    if (req.session.loggedIn) {
+        next();
+    } else {
+        res.redirect('/login');
+    }
+}
+
 const PORT = 3002;
 const contacts =[];
 
@@ -27,6 +44,37 @@ app.get('/', (req, res) => {
    res.render('home');
 });
 
+app.get('/login', (req, res) => {
+    res.render('login', { error: null });
+});
+
+app.post('/login', (req, res) => {
+ 
+    // Get the values the user typed into the form
+    const username = req.body.username;
+    const password = req.body.password;
+ 
+    // Compare them to the username and password stored in .env
+    if (username === process.env.ADMIN_USER &&
+        password === process.env.ADMIN_PASSWORD) {
+ 
+        // Correct! Remember that this user is logged in
+        req.session.loggedIn = true;
+ 
+        // Send them to the admin page
+        res.redirect('/admin');
+ 
+    } else {
+        // Wrong username or password - show the form again with an error
+        res.render('login', { error: 'Invalid username or password.' });
+    }
+});
+
+app.get('/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.redirect('/login');
+    })
+})
 
 app.get('/admin', async(req, res) => {
       try {
@@ -51,6 +99,14 @@ app.post('/submit-contact',  async(req, res) => {
     try{
     
     const contact = req.body;
+
+     const valid = validateForm(order);
+        if (!valid.isValid) {
+            console.log(valid);
+            res.render('home', { errors: valid.errors});
+            return;
+        }
+        
     console.log(contact);
    const sql = `INSERT INTO contacts (fname, lname, jobTitle, company, linkedIn, email, met, other, message, mailList, method)
    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
