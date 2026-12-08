@@ -31,7 +31,7 @@ function requireLogin(req, res, next){
     }
 }
 
-const PORT = 3002;
+const PORT = 3009;
 const contacts =[];
 
 app.use(express.static('public'));
